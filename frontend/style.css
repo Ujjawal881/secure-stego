@@ -1,0 +1,451 @@
+/* ================= BODY ================= */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow-x: hidden;
+
+    background: linear-gradient(270deg, #020617, #0f172a, #1e3a8a, #020617);
+    background-size: 600% 600%;
+    animation: gradientMove 12s ease infinite;
+}
+
+/* Animated gradient */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glow overlay */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 70% 30%, rgba(59,130,246,0.2), transparent 50%);
+    z-index: -1;
+}
+
+/* ================= PARTICLES ================= */
+.particles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.particles::before,
+.particles::after {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(#3b82f6 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveParticles 20s linear infinite;
+    opacity: 0.15;
+}
+
+.particles::after {
+    animation-direction: reverse;
+}
+
+@keyframes moveParticles {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-200px, -200px); }
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 50px;
+    position: relative;
+    background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+/* Center Title */
+.nav-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Nav links */
+.nav-right a {
+    margin-left: 20px;
+    color: #38bdf8;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-right a:hover {
+    text-shadow: 0 0 10px #3b82f6;
+}
+
+/* ================= HERO ================= */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 100px 80px;
+    min-height: 90vh;
+}
+
+/* Left */
+.hero-left {
+    max-width: 520px;
+}
+
+.hero-left h1 {
+    font-size: 52px;
+    line-height: 1.2;
+}
+
+.hero-left p {
+    color: #94a3b8;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+/* Right image */
+.hero-right img {
+    width: 360px;
+    filter: drop-shadow(0 0 30px #3b82f6);
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ================= BUTTONS ================= */
+.hero-buttons {
+    margin-top: 20px;
+}
+
+.hero-buttons a,
+button {
+    padding: 12px 25px;
+    border-radius: 10px;
+    border: none;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    transition: 0.3s;
+    margin-right: 10px;
+}
+
+.hero-buttons a:hover,
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #3b82f6;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* ================= SECTIONS ================= */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.section h2 {
+    margin-bottom: 30px;
+}
+
+/* ================= CARDS ================= */
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: rgba(30, 41, 59, 0.5);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    margin: 15px;
+    padding: 25px;
+    border-radius: 15px;
+    width: 260px;
+    transition: 0.3s;
+}
+
+.card img {
+    margin-bottom: 10px;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+}
+
+/* ================= STEPS ================= */
+.steps {
+    margin-top: 20px;
+}
+
+.step {
+    margin: 10px;
+    padding: 10px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.step:hover {
+    color: #3b82f6;
+    transform: scale(1.1);
+}
+
+/* ================= UPLOAD ================= */
+.upload-container {
+    width: 420px;
+    margin: 80px auto;
+    padding: 35px;
+    border-radius: 20px;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(25px);
+    text-align: center;
+    box-shadow: 0 0 40px rgba(59,130,246,0.3);
+    animation: slideUp 0.8s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Upload box */
+.upload-box {
+    display: block;
+    border: 2px dashed rgba(59,130,246,0.5);
+    padding: 30px;
+    margin: 20px 0;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    background: rgba(59,130,246,0.1);
+    border-color: #3b82f6;
+    transform: scale(1.02);
+}
+
+.upload-box input {
+    display: none;
+}
+
+/* Password */
+input[type="password"] {
+    width: 90%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+/* ================= PREVIEW ================= */
+.preview {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #3b82f6;
+}
+
+/* ================= LOADER ================= */
+.loader {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #020617;
+    padding: 20px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #3b82f6;
+    z-index: 1000;
+}
+
+/* ================= PROGRESS ================= */
+.progress {
+    width: 300px;
+    height: 10px;
+    background: #1e293b;
+    border-radius: 10px;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+#progressFill {
+    height: 100%;
+    width: 0%;
+    background: #3b82f6;
+    transition: width 0.3s;
+}
+
+/* ================= POPUP ================= */
+.popup {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    z-index: 1000;
+}
+
+.popup.success {
+    background: #22c55e;
+}
+
+.popup.error {
+    background: #ef4444;
+}
+
+/* ================= THEME ================= */
+.theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+}
+
+/* Light mode */
+.light-mode {
+    background: #f1f5f9;
+    color: black;
+}
+
+.light-mode .upload-container {
+    background: white;
+}
+
+.light-mode .card {
+    background: white;
+    color: black;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(2, 6, 23, 0.8);
+}
+
+/* ================= UTIL ================= */
+.hidden {
+    display: none;
+}
+
+/* ================= AUTH ================= */
+.auth-container {
+    width: 380px;
+    margin: 100px auto;
+    padding: 40px;
+    border-radius: 20px;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(20px);
+    text-align: center;
+    box-shadow: 0 0 40px rgba(59,130,246,0.3);
+    animation: slideUp 0.8s ease;
+}
+
+.auth-container h1 {
+    margin-bottom: 10px;
+}
+
+.auth-container p {
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.auth-container input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+.switch {
+    margin-top: 15px;
+}
+
+.switch a {
+    color: #3b82f6;
+    text-decoration: none;
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard {
+    padding: 100px 50px;
+    text-align: center;
+}
+
+/* Actions */
+.dashboard-actions {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.action-card {
+    padding: 20px 40px;
+    background: rgba(30, 41, 59, 0.6);
+    border-radius: 15px;
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.action-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #3b82f6;
+}
+
+/* Stats */
+.dashboard-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.stat-card {
+    background: rgba(30, 41, 59, 0.6);
+    padding: 25px;
+    border-radius: 15px;
+    width: 220px;
+}
+
+.stat-card p {
+    font-size: 22px;
+    margin-top: 10px;
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Decrypt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Theme Toggle -->
+<button id="themeToggle" class="theme-btn">🌙</button>
+
+<div class="particles"></div>
+
+<div class="upload-container">
+
+    <h1>🔓 Decrypt Hidden Data</h1>
+
+    <form id="decryptForm" enctype="multipart/form-data">
+
+        <!-- Image Upload -->
+        <label class="upload-box">
+            <input type="file" name="image" id="imageInput" required>
+            <div class="upload-content">
+                <p>🖼️ Upload Encoded Image</p>
+                <span id="imageName">No image selected</span>
+            </div>
+        </label>
+
+        <!-- Image Preview -->
+        <img id="preview" class="preview hidden">
+
+        <!-- Password -->
+        <input type="password" name="password" id="password" placeholder="Enter Secret Key" required>
+
+        <!-- Button -->
+        <button type="submit">Decrypt Data</button>
+
+    </form>
+
+</div>
+
+<!-- Loader -->
+<div id="loader" class="loader hidden">🔄 Decrypting...</div>
+
+<!-- Progress Bar -->
+<div id="progressBar" class="progress hidden">
+    <div id="progressFill"></div>
+</div>
+
+<!-- Popup -->
+<div id="popup" class="popup hidden"></div>
+
+<script>
+const form = document.getElementById("decryptForm");
+const imageInput = document.getElementById("imageInput");
+const imageName = document.getElementById("imageName");
+const preview = document.getElementById("preview");
+const loader = document.getElementById("loader");
+const popup = document.getElementById("popup");
+const progressBar = document.getElementById("progressBar");
+const progressFill = document.getElementById("progressFill");
+const toggle = document.getElementById("themeToggle");
+
+// Image preview
+imageInput.addEventListener("change", () => {
+    const file = imageInput.files[0];
+    imageName.innerText = file?.name || "No image selected";
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.classList.remove("hidden");
+    }
+});
+
+// Dark/Light Mode
+toggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-mode");
+    toggle.innerText =
+        document.body.classList.contains("light-mode") ? "☀️" : "🌙";
+});
+
+// Submit
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    loader.classList.remove("hidden");
+    progressBar.classList.remove("hidden");
+    progressFill.style.width = "0%";
+
+    let progress = 0;
+    const interval = setInterval(() => {
+        if (progress < 90) {
+            progress += 10;
+            progressFill.style.width = progress + "%";
+        }
+    }, 200);
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/decrypt", {
+            method: "POST",
+            body: formData
+        });
+
+        clearInterval(interval);
+        progressFill.style.width = "100%";
+
+        loader.classList.add("hidden");
+
+        if (!response.ok) throw new Error();
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+
+        // Detect file type
+        const contentType = response.headers.get("Content-Type") || "";
+        let ext = ".bin";
+
+        if (contentType.includes("image")) ext = ".png";
+        else if (contentType.includes("audio")) ext = ".mp3";
+        else if (contentType.includes("video")) ext = ".mp4";
+        else if (contentType.includes("pdf")) ext = ".pdf";
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "decrypted_file" + ext;
+        a.click();
+
+        showPopup("✅ File decrypted successfully!", "success");
+
+    } catch (err) {
+        loader.classList.add("hidden");
+        showPopup("❌ Decryption failed! Wrong key or invalid image.", "error");
+    }
+
+    setTimeout(() => {
+        progressBar.classList.add("hidden");
+    }, 800);
+});
+
+// Popup
+function showPopup(message, type) {
+    popup.innerText = message;
+    popup.className = "popup " + type;
+    popup.classList.remove("hidden");
+
+    setTimeout(() => {
+        popup.classList.add("hidden");
+    }, 3000);
+}
+</script>
+
+</body>
+</html>

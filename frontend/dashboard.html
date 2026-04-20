@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - SecureStego</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="particles"></div>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div></div>
+
+    <div class="nav-center">
+        📊 Dashboard
+    </div>
+
+    <div class="nav-right">
+        <a href="index.html">Home</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</div>
+
+<!-- Dashboard Container -->
+<div class="dashboard">
+
+    <!-- Welcome -->
+    <h1 id="welcomeUser">Welcome</h1>
+
+    <!-- Actions -->
+    <div class="dashboard-actions">
+        <a href="encrypt.html" class="action-card">🔐 Encrypt Data</a>
+        <a href="decrypt.html" class="action-card">🔓 Decrypt Data</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <h2>📁 Files Encrypted</h2>
+            <p id="fileCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>🕒 Last Activity</h2>
+            <p id="lastActivity">None</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+// Protect page
+const isLoggedIn = localStorage.getItem("loggedIn");
+
+if (!isLoggedIn) {
+    window.location.href = "login.html";
+}
+
+// Get user
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (user) {
+    document.getElementById("welcomeUser").innerText = 
+        "Welcome, " + user.username + " 👋";
+}
+
+// Fake stats (can upgrade later)
+document.getElementById("fileCount").innerText = 
+    localStorage.getItem("fileCount") || 0;
+
+document.getElementById("lastActivity").innerText = 
+    localStorage.getItem("lastActivity") || "No activity";
+
+// Logout
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

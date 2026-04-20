@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Steganography System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="particles"></div>
+
+<!-- Navbar -->
+<div class="navbar">
+
+    <div class="nav-left"></div>
+
+    <div class="nav-center">
+        🔐 SecureStego
+    </div>
+
+    <div class="nav-right" id="navButtons"></div>
+
+</div>
+
+<!-- Hero Section -->
+<div class="hero">
+
+    <div class="hero-left">
+        <h1>Secure Data Hiding in Images</h1>
+
+        <p>
+            Military-grade encryption + steganography to hide sensitive data inside images.
+        </p>
+
+        <!-- Only show after login -->
+        <div class="hero-buttons" id="heroButtons"></div>
+    </div>
+
+    <div class="hero-right">
+        <img src="https://cdn-icons-png.flaticon.com/512/2092/2092663.png">
+    </div>
+
+</div>
+
+<!-- Features -->
+<div class="section">
+    <h2>✨ Features</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png" width="60">
+            <h3>Encryption</h3>
+            <p>Advanced encryption ensures security.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920349.png" width="60">
+            <h3>Steganography</h3>
+            <p>Hide data inside images.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" width="60">
+            <h3>Multi-file</h3>
+            <p>Supports multiple file formats.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828640.png" width="60">
+            <h3>Fast</h3>
+            <p>Quick and efficient processing.</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- How it works -->
+<div class="section">
+    <h2>⚙️ How It Works</h2>
+
+    <div class="steps">
+        <div class="step">📤 Upload File</div>
+        <div class="step">🔐 Encrypt</div>
+        <div class="step">🖼️ Hide in Image</div>
+        <div class="step">📩 Share</div>
+        <div class="step">🔓 Decrypt</div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p>© 2026 SecureStego | Built by You 🚀</p>
+</div>
+
+<!-- SCRIPT -->
+<script>
+const nav = document.getElementById("navButtons");
+const hero = document.getElementById("heroButtons");
+
+const isLoggedIn = localStorage.getItem("loggedIn");
+
+// NAVBAR + HERO CONTROL
+if (isLoggedIn) {
+    nav.innerHTML = `
+        <a href="dashboard.html">Dashboard</a>
+        <a href="encrypt.html">Encrypt</a>
+        <a href="decrypt.html">Decrypt</a>
+        <a href="#" onclick="logout()">Logout</a>
+    `;
+
+    // ONLY show buttons after login
+    hero.innerHTML = `
+        <a href="encrypt.html">Encrypt</a>
+        <a href="decrypt.html">Decrypt</a>
+    `;
+} else {
+    nav.innerHTML = `
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    `;
+
+    // ❌ NO DUPLICATE BUTTONS HERE
+    hero.innerHTML = ``;
+}
+
+// LOGOUT
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.reload();
+}
+</script>
+
+</body>
+</html>
